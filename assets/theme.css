@@ -52,10 +52,11 @@ body{--gold:#ffda8b;--green:#73deeb}nav button{font-size:12px;padding:8px 0}#cit
 .collectible-icon{display:inline-block;width:19px;height:19px;vertical-align:middle;flex-shrink:0;pointer-events:none}
 #pins .pin.collectible{display:grid;place-items:center}
 #pins .pin.collectible .collectible-icon{width:80%;height:80%}
-#pins .pin.collectible.done{opacity:.82;background:#213a34;color:var(--tone);border-color:#75e0bd}
-#pins .pin.collectible.pending{opacity:1;background:#ffda8b;color:#181b20;border-color:#281b0a}
-#pins .pin.collectible.done:after{content:'✓';position:absolute;right:-4px;bottom:-3px;border-radius:50%;width:11px;height:11px;display:grid;place-items:center;font:bold 9px Arial;background:#6cdbc1;color:#10271f;border:1px solid #14261e;pointer-events:none}
-#pins .pin.collectible.pending:after{content:'?';background:#ffda8b;color:#281b0a;border-color:#281b0a}
+#pins .pin.collectible.done{opacity:.78;background:#16322b;color:#9ffbde;border-color:#72d7bc;box-shadow:0 1px 3px #0009;--tone:#72d7bc}
+#pins .pin.collectible.done .collectible-icon{display:none}
+#pins .pin.collectible.done:after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;font:bold calc(var(--size)*.72)/1 Arial,sans-serif;pointer-events:none}
+#pins .pin.collectible.pending{opacity:1;background:#ffda8b;color:#181b20;border-color:#281b0a;--tone:#ffda8b}
+#pins .pin.collectible.pending:after{content:'?'}
 #pins .pin.collectible.solved:after{content:'★'}
 #pins .pin.collectible:hover,#pins .pin.collectible:focus-visible{opacity:1;background:white;color:#101820}
 #groups summary i{display:flex;align-items:center}
