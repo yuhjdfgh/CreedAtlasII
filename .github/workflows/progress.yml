@@ -1,0 +1,27 @@
+name: Verify AC II progress import
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/progress.yml']
+permissions:
+  contents: write
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: |
+          set -eu
+          echo 'e02cc90c0a667c84df3c63135d086ebacc80a2a9ab8e61dfb0a33778fa71df4c  ProgressII.zip' | sha256sum -c -
+          unzip -oq ProgressII.zip
+          node tests/assets.cjs
+          node tests/site.cjs
+          git rm ProgressII.zip
+          git add index.html assets tests README.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Track found and solved glyphs separately and preview save progress by city'
+          git push origin HEAD:main
