@@ -12,7 +12,7 @@ function createTransfer(game, points) {
   })
  }
  function encode(ids,marks,settings){
-  return JSON.stringify({format:'ac-atlas',version:2,game:game.id,settings,created:new Date().toISOString(),found:[...ids].map(id=>points[id].file),notes:validateNotes(marks)},null,2)
+  return JSON.stringify({format:'ac-atlas',version:2,atlas:2,game:game.id,settings,created:new Date().toISOString(),found:[...ids].map(id=>points[id].file),notes:validateNotes(marks)},null,2)
  }
  function decode(input){
   let obj;
@@ -21,12 +21,20 @@ function createTransfer(game, points) {
   if(obj.game!==game.id)throw Error('Резервная копия относится к другой игре.');
   if(!Array.isArray(obj.found)||obj.found.some(k=>!byId.has(k))||new Set(obj.found).size!==obj.found.length)throw Error('Есть неизвестные или повторяющиеся точки.');
   const settings=obj.settings;
+  if(settings&&typeof settings==='object')for(const k of layers.slice(1,7))if(!(k in settings))settings[k]=k!=='chests';
   if(!settings||!Number.isInteger(settings.city)||!game.sizes[settings.city]||!['0.8','1','1.3'].includes(settings.markerSize)||!options.every(k=>typeof settings[k]==='boolean'))throw Error('Повреждены настройки карты.');
-  return {settings,ids:new Set(obj.found.map(k=>byId.get(k))),notes:validateNotes(obj.notes)}
+  const marks=validateNotes(obj.notes);
+  if(!obj.atlas)for(const p of marks){
+   const old=[[1.24067,433.56,663.5],[2.173,522.43,503],[1.05766,434.28,472.8],[1.27376,590.96,580.51],[1.100025,554.24,639.31]][p.m];
+   if(!old)continue;
+   const [k,x,y]=old,[sx,sy,ox,oy]=projections[p.m],limit=v=>Math.min(1024,Math.max(0,v));
+   p.x=limit(ox+sx*(p.x-x)/k);p.y=limit(oy+sy*(y-p.y)/k);
+  }
+  return {settings,ids:new Set(obj.found.map(k=>byId.get(k))),notes:marks}
  }
  return {encode,decode}
 }
-const options=['hide','showF','showT','mine','spread','labels'];
+const options=['hide',...layers,'spread','labels'];
 const transfer=createTransfer(game,points);
 function prefs(){return Object.fromEntries([...options.map(k=>[k,$(k).checked]),['markerSize',$('markerSize').value],['city',m]])}
 function applyPrefs(p){for(const k of options)$(k).checked=p[k];$('markerSize').value=p.markerSize;m=p.city}

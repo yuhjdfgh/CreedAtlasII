@@ -10,9 +10,17 @@ const app=new Function('fs','path','document','window','localStorage','matchMedi
 return (async()=>{
 const input=(name,body=fs.readFileSync(path.join(process.argv[2],name)))=>new File([body],name);
 const progress=()=>[...done].sort((a,b)=>a-b);
-assert.equal(game.id,'ac2');assert.equal(points.length,120);assert.equal(new Set(points.map(p=>p.file)).size,120);assert.equal(points.filter(p=>p.g===7).length,20);
-for(let i=0;i<5;i++){select(i);assert.equal($('pins').children.length,[32,5,16,14,53][i]);for(let p of here()){assert.equal(read('../'+asset(p.file)).readUInt16BE(),65535-39);assert.ok(p.x>0&&p.x<1024&&p.y>0&&p.y<1024);show(p);assert.ok(card.open);card.close();toggle(p)}}
-assert.equal(done.size,120);$('reset').onclick();toggle(points[0]);toggle(points[28]);const original=progress();
+assert.equal(game.id,'ac2');assert.equal(points.length,561);assert.equal(new Set(points.map(p=>p.file)).size,561);assert.equal(points.filter(p=>p.g===7).length,20);
+for(let i=0;i<6;i++){select(i);assert.equal($('pins').children.length,here().length);for(let p of here()){if([0,7].includes(p.g))assert.equal(read('../'+asset(p.file)).readUInt16BE(),65535-39);assert.ok(p.x>0&&p.x<1024&&p.y>0&&p.y<1024);show(p);assert.ok(card.open);card.close();toggle(p)}}
+assert.equal(done.size,561);$('reset').onclick();toggle(points[0]);toggle(points[28]);const original=progress();
+if(process.argv[2]){
+ await loadFile(input('2.save'));assert.ok(staged,$('status').textContent);
+ console.log('PC',types.map((name,g)=>[name,points.filter(p=>p.g===g&&staged.has(p.id)).length]));
+ const expected=new Set([...done,...staged]);$('applyGame').onclick();assert.deepEqual(done,expected);
+ $('undo').onclick();assert.deepEqual(progress(),original);
+}
+assert.equal(new Set(points.filter(p=>p.token).map(p=>p.token)).size,478);
+await loadFile(input('bad.save','incorrect'));assert.equal(staged,null);assert.deepEqual(progress(),original);
 select(1);show({m:1,x:250,y:200,g:8,text:''});$('note').value='Пример';$('desc').value='Описание';$('tone').value='#b9acff';$('icon').value='★';$('mark').onclick();
 $('hide').checked=true;$('markerSize').value='1.3';save();
 const exported=snapshot();$('reset').onclick();assert.equal(done.size,0);assert.equal(notes.length,1);$('erase').onclick();select(2);$('hide').checked=false;
@@ -22,7 +30,7 @@ $('undo').onclick();assert.equal(done.size,0);assert.equal(notes.length,0);asser
 for(const [name,v] of [['ac1.json',exported.replace('ac2','ac1')],['bad.json','{'],['bad.sav','short'],['bad.zip','bad']]){
 await loadFile(input(name,v));assert.equal(staged,null);assert.equal(done.size,0)}
 $('search').value='глиф Риальто 15';search();assert.equal($('results').children.length,1);$('results').children[0].onclick();assert.equal(current.n,15);assert.equal(m,4);
-return 'OK AC II • 120 cards • 5 maps • JSON • foreign file rejection • notes • search • undo'
+return 'OK AC II • 561 cards • 6 maps • JSON • foreign file rejection • notes • search • undo'
 })()`);
 app(fs,path,doc,{}, {getItem:k=>ls[k],setItem:(k,v)=>ls[k]=v},()=>({matches:false}),()=>true,assert,read).then(console.log).catch(e=>{console.error(e);process.exitCode=1});
 

@@ -1,5 +1,5 @@
 function changes(){
- const added=[...staged].filter(i=>!done.has(i)).length,removed=$('merge').checked?0:[...done].filter(i=>!staged.has(i)).length;
+ const added=[...staged].filter(i=>!done.has(i)).length,removed=!imported?0:[...done].filter(i=>!staged.has(i)).length;
  $('diff').textContent='Добавится отметок — '+added+' · Снимется — '+removed+(imported?' · Личных меток в копии — '+imported.notes.length:'');
  $('applyGame').textContent='Применить · '+(done.size+added-removed)+'/'+points.length
 }
@@ -15,20 +15,23 @@ async function loadFile(f){
  if(!f||busy||card.open||$('preview').open)return;
  busy=true;staged=imported=null;menu(true);$('layout').classList.remove('wide');notifyUser('Проверяю файл…');
  try{
- if(/\.json$/i.test(f.name)){
+ let report;
+ if(/\.save$/i.test(f.name)){
+ if(f.size>16777216)throw Error('Слишком большой файл.');
+ report=readAC2(await f.arrayBuffer(),points);staged=report.ids;
+ }else if(/\.json$/i.test(f.name)){
  imported=transfer.decode(await f.text());staged=imported.ids
  }else{
- throw Error('Выбери JSON, экспортированный с карты AC II.');
+ throw Error('Выбери слот AC II (.save) или копию карты (.json).');
  }
  $('previewTitle').textContent=imported?'Восстановить карту?':'Прогресс в игре';
  $('source').textContent=f.name;
- $('counts').innerHTML=[...cities,'Всего'].map((name,i)=>{
- const items=points.filter(p=>i===cities.length||p.m===i);
- function stat(t){const list=items.filter(p=>(p.g===7)===t);return list.length?list.filter(p=>staged.has(p.id)).length+' / '+list.length:'—'}
- return '<tr><td>'+name+'</td><td>'+stat(false)+'</td><td>'+stat(true)+'</td></tr>'
+ $('counts').innerHTML=types.map((name,g)=>{
+ const list=points.filter(p=>p.g===g),supported=imported||list.some(p=>p.token);
+ return '<tr><td>'+name+'</td><td>'+(supported?list.filter(p=>staged.has(p.id)).length:'вручную')+'</td><td>'+list.length+'</td></tr>'
  }).join('');
- $('merge').checked=false;$('merge').parentElement.hidden=!!imported;
- $('explain').textContent='Копия заменит прогресс, настройки и личные метки. Последний импорт можно отменить.';
+ $('merge').checked=true;$('merge').parentElement.hidden=true;
+ $('explain').textContent=report?'Импорт добавляет только распознанные находки. Ручные отметки останутся. Решено загадок — '+report.solved+'/20.'+(report.unknown?' Не удалось сопоставить глифов — '+report.unknown:''):'Копия заменит прогресс, настройки и личные метки. Последний импорт можно отменить.';
  changes();$('status').textContent='';$('preview').showModal()
  }catch(err){staged=imported=null;notifyUser((err instanceof RangeError?'Не удалось прочитать файл.':err.message)+' Прогресс не изменён.')}
  finally{busy=false}
@@ -42,7 +45,7 @@ $('preview').onclose=()=>{staged=imported=null};
 $('applyGame').onclick=()=>{
  if(!staged)return;
  const before=snapshot();
- if(imported)restore(imported);else done=$('merge').checked?new Set([...done,...staged]):new Set(staged);
+ if(imported)restore(imported);else {done=new Set([...done,...staged]);for(const id of staged)$(layers[points[id].g]).checked=true};
  backup=before;$('preview').close();$('search').value='';select(m);save();notifyUser('Готово. Отмечено '+done.size+' из '+points.length+'.')
 };
 $('undo').onclick=()=>{

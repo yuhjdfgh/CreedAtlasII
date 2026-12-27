@@ -32,3 +32,8 @@ progress::-webkit-progress-bar{background:#41474c}
 @media(max-width:740px){#engine{bottom:0;font-size:9px}#side{z-index:10}.hint{bottom:16px}}
 
 body{--gold:#ffda8b;--green:#73deeb}nav button{font-size:12px;padding:8px 0}#cities{grid-template-columns:1fr 1.45fr 1fr 1fr 1fr 1fr}#cities button:nth-child(2){grid-column:span 2}#cities button:nth-child(2){font-size:11.5px}#groups summary i{font-size:16px}#info{font-size:15px}#photo{border-radius:5px;background:#0b0e11}#side{scrollbar-color:#485059 #171a1f}#quickSave:hover,.primary:hover{color:black;background:#ffe5b8}#label{max-width:55%}#card{width:min(690px,96vw)}#pins .pin.enemy{border-radius:5px}#remaining:empty{display:none}#cities{display:flex;flex-wrap:wrap}#cities button{flex:1 0 28%}#cities button:nth-child(2){flex-basis:37%}#cities button:nth-child(n+4){flex-basis:45%}
+#cities{grid-template-columns:1fr 1.4fr 1fr}#cities button:nth-child(n){grid-column:auto}
+#detailMap{height:250px;position:relative;background-size:3072px 3072px;background-repeat:no-repeat;background-color:#0a141c;border-radius:8px}
+#detailMap:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:3px solid var(--tone);width:15px;height:15px;box-shadow:0 0 0 2px #111,inset 0 0 0 2px #111}
+#side ul{font-size:13px;padding-left:17px}#totalsList{font-size:13px}#side>details{margin:8px 0}
+[hidden]{display:none!important}

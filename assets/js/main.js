@@ -13,10 +13,10 @@ function search(){
  for(let p of [...points,...notes]){
  const custom=p.g===8;
  const text=cities[p.m]+' · '+(custom?p.text:label(p)+(p.desc?' · '+p.desc:''));
- const hay=(text+' '+(p.desc||'')+' '+(custom?'':types[p.g])+' '+['Florence','Вилла','Сан-Джиминьяно','Форли','Venezia'][p.m]).toLowerCase().replace(/ё/g,'е');
+ const hay=(text+' '+(p.desc||'')+' '+(custom?'':types[p.g])+' '+['Florence','Вилла','Сан-Джиминьяно','Форли','Venezia','Горы'][p.m]).toLowerCase().replace(/ё/g,'е');
  if(!words.every(w=>/^\d+$/.test(w)?p.n===Number(w):hay.includes(w)))continue;
  let b=document.createElement('button');b.textContent=(done.has(p.id)?'✓ ':'')+text;
- b.onclick=()=>{select(p.m);$(custom?'mine':p.g===7?'showT':'showF').checked=true;if(done.has(p.id))$('hide').checked=false;z=4;X=view.clientWidth/2-p.x*base*z;Y=view.clientHeight/2-p.y*base*z;pins();persist();show(p)};
+ b.onclick=()=>{select(p.m);$(layers[p.g]).checked=true;if(done.has(p.id))$('hide').checked=false;z=4;X=view.clientWidth/2-p.x*base*z;Y=view.clientHeight/2-p.y*base*z;pins();persist();show(p)};
  list.append(b)
  }
  if(!list.children.length)list.textContent='Ничего не найдено'

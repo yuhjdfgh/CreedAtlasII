@@ -2,9 +2,18 @@ function show(p){
  current=p;let note=p.g===8;
  $('title').textContent=cities[m]+' · '+(note?'Своя метка':label(p));
  $('info').textContent=note?'':p.desc||(p.g===7?'Включи орлиное зрение возле символа.':'');
- $('photo').hidden=note;$('myfields').hidden=!note;$('next').hidden=note;$('prev').hidden=note&&!notes.includes(p);
- $('prev').textContent=note?'Удалить':'←';$('mark').textContent=note?'Сохранить':done.has(p.id)?'Вернуть в список':p.g===7?'Отметить найденным':'Отметить собранным';
- if(note){$('note').value=p.text;$('desc').value=p.desc||'';$('icon').value=p.icon||'◆';$('tone').value=p.tone||'#76ecc7'}else $('photo').src=asset(p.file);
+ const photo=!note&&(p.g===0||p.g===7);
+ if(!note){
+  const tip=['Сложи перья в шкатулку Марии на вилле.','Ищи фигурку на стене с помощью орлиного зрения. Верни её на постамент у виллы.','Обыщи охраняемую комнату и отнеси страницу Леонардо.','Заберись на выступ и синхронизируйся.','Пройди гробницу и забери печать из саркофага.','Доступ зависит от издания игры.','Дополнительное сокровище. В некоторых местах стоят два сундука рядом.','Включи орлиное зрение и реши головоломку.'];
+  $('info').textContent=[p.desc,tip[p.g]].filter(Boolean).join(' ');
+  if(!photo){
+   const map=$('detailMap');map.style.backgroundImage='url('+asset('map'+m)+')';map.style.backgroundPosition='calc(50% - '+p.x*3+'px) calc(50% - '+p.y*3+'px)';map.style.setProperty('--tone',colors[p.g]);
+  }
+ }
+ $('detailMap').hidden=photo||note;
+ $('photo').hidden=!photo;$('myfields').hidden=!note;$('next').hidden=note;$('prev').hidden=note&&!notes.includes(p);
+ $('prev').textContent=note?'Удалить':'←';$('mark').textContent=note?'Сохранить':done.has(p.id)?'Вернуть в список':'Отметить';
+ if(note){$('note').value=p.text;$('desc').value=p.desc||'';$('icon').value=p.icon||'◆';$('tone').value=p.tone||'#76ecc7'}else if(photo)$('photo').src=asset(p.file);
  if(!card.open)card.showModal()
 }
 function step(n){let a=here().filter(p=>p.g===current.g);show(a[(a.indexOf(current)+n+a.length)%a.length])}

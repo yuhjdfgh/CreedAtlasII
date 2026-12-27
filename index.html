@@ -24,13 +24,13 @@
 </div>
 <div class="totals">
 <div class="row">
-<b>Весь мир &nbsp;<span id="percent">
+<b>Точки карты &nbsp;<span id="percent">
 </span>
 </b>
 <b id="total">
 </b>
 </div>
-<progress id="world" max="120">
+<progress id="world" max="561">
 </progress>
 <div class="row">
 <span id="flags">
@@ -39,11 +39,14 @@
 </span>
 </div>
 </div>
-<div id="summaryLinks">
-<button id="quickSave">↑ Импорт JSON</button>
+<details><summary>Все категории</summary><div id="totalsList"></div></details><div id="summaryLinks">
+<button id="quickSave">↑ Сейв / JSON</button>
 <button id="quickData">↓ Экспорт JSON</button>
 </div>
-<hr>
+<small>Выбери 2.save из папки Ubisoft Game Launcher → savegames → профиль → 4. Файл читается на устройстве.</small>
+<details><summary>Что нужно для 100%?</summary>
+<small>Процент сверху показывает отметки на карте. Сундуки с деньгами необязательны. На карте 16 свободных страниц Кодекса и 4 по заданию Марио. Остальные 10 выдаёт сюжет.</small>
+<ul><li>Отнеси 100 перьев Марии, расставь 8 статуэток и реши 20 загадок.</li><li>Собери 6 печатей и открой доспехи Альтаира. Расшифруй все 30 страниц.</li><li>Синхронизируй точки обзора. Пройди сюжет, контракты, гонки, поручения и доступные тайники.</li><li>Улучши виллу, купи картины, оружие, доспехи и подсумки.</li></ul></details><hr>
 <div class="row">
 <h2 id="city">
 </h2>
@@ -69,6 +72,12 @@
 
 <label>
 <input id="showT" type="checkbox" checked>Глифы</label>
+<label style="color:#e6acff"><input type="checkbox" id="statues" checked>Статуэтки</label>
+<label style="color:#ff997e"><input type="checkbox" id="pages" checked>Страницы Кодекса</label>
+<label style="color:#b9ed94"><input type="checkbox" id="towers" checked>Точки обзора</label>
+<label style="color:#ff89b0"><input type="checkbox" id="seals" checked>Печати ассасинов</label>
+<label style="color:#9ebaef"><input type="checkbox" id="bonus" checked>Бонусные локации</label>
+<label style="color:#dbc09f"><input type="checkbox" id="chests" >Сундуки</label>
 <label>
 <input id="mine" type="checkbox" checked>Свои метки</label>
 <button id="add">＋ Своя метка</button>
@@ -86,7 +95,7 @@
 <button id="exportJson">Экспорт</button>
 <button id="importJson">Импорт</button>
 </div>
-<input hidden type="file" id="jsonFile" accept=".json">
+<input hidden type="file" id="jsonFile" accept=".json,.save">
 </div>
 </details>
 <details>
@@ -142,6 +151,7 @@
 </div>
 <small id="info">
 </small>
+<div hidden id="detailMap"></div>
 <img id="photo" alt="Расположение в игре">
 <div id="myfields" hidden>
 <label>Название<input type="text" id="note">
@@ -183,9 +193,7 @@
 <table>
 <thead>
 <tr>
-<th>Локация</th>
-<th>Перья</th>
-<th>Глифы</th>
+<th>Категория</th><th>В файле</th><th>Всего</th>
 </tr>
 </thead>
 <tbody id="counts">
@@ -201,7 +209,7 @@
 <button id="applyGame" class="primary">Применить</button>
 </div>
 </dialog>
-<div hidden id="drop">Перетащи сюда копию карты AC II в JSON</div>
+<div hidden id="drop">Перетащи .save или .json</div>
 
 <script src="data/ac2/config.js"></script>
 <script src="data/ac2/points.js"></script>
@@ -213,6 +221,7 @@
 <script src="assets/js/tiles.js"></script>
 <script src="assets/js/map.js"></script>
 <script src="assets/js/markers.js"></script>
+<script src="assets/js/save.js"></script>
 <script src="assets/js/import.js"></script>
 <script src="assets/js/main.js"></script>
 </body></html>
