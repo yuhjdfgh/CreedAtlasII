@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const read=f=>fs.readFileSync(path.join(__dirname,f));
-const html=read('../index.html').toString(),js=[...html.matchAll(/<script src="([^"]+)/g)].map(t=>read('../'+t[1])).join('\n');
+const html=read('../index.html').toString(),js=[...html.matchAll(/<script src="([^"]+)/g)].map(t=>read('../'+t[1].split('?')[0])).join('\n');
 const els={},el=()=>({children:[],style:{setProperty(){}},classList:{add(){},remove(){},toggle(){},contains(){return false}},append(b){this.children.push(b)},replaceChildren(){this.children=[]},querySelectorAll(){return []},checked:true,appendChild(){},getBoundingClientRect(){return {left:0,top:0,width:1024,height:800}},clientWidth:1024,clientHeight:800,value:'',textContent:'',open:false,close(){this.open=false},showModal(){this.open=true},scrollIntoView(){},parentElement:{}});
 for(let [,id] of html.matchAll(/id="(\w+)"/g))els[id]=el();
 els.markerSize.value='1';els.hide.checked=false;
