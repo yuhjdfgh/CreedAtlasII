@@ -5,8 +5,8 @@ function pins(){
  let note=p.g===8,enemy=p.g===7,d=done.has(p.id),pending=enemy&&d&&!solved.has(p.id);
  if(note&&!$('mine').checked)continue;
  if(!note&&((d&&!pending&&$('hide').checked)||!$(layers[p.g]).checked))continue;
- let b=document.createElement('button');b.className='pin'+(enemy?' enemy':'')+(d?' done':'');b.style.setProperty('--tone',note?p.tone||colors[8]:colors[p.g]);if(note)b.className+=' personal';b.textContent=note?p.icon||'◆':d?'✓':p.n;b.title=note?p.text:label(p)+(p.desc?' · '+p.desc:'');if(pending){b.className+=' pending';b.textContent='?';b.title+=' · Загадка не решена'}
- if(solved.has(p.id)){b.textContent='★';b.title+=' · Загадка решена'}
+ let b=document.createElement('button');b.className='pin'+(enemy?' enemy':'')+(d?' done':'');b.style.setProperty('--tone',note?p.tone||colors[8]:colors[p.g]);if(note){b.className+=' personal';b.textContent=p.icon||'◆'}else {b.innerHTML=categoryIcon(p.g);b.className+=' collectible'};b.title=note?p.text:label(p)+(p.desc?' · '+p.desc:'');if(pending){b.className+=' pending';b.title+=' · Загадка не решена'}
+ if(solved.has(p.id)){b.className+=' solved';b.title+=' · Загадка решена'}
  b.point=p;
  b.onclick=e=>{if((!blocked||e.detail===0)&&!adding)show(p)};b.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();if(!adding&&!note)toggle(p)};
  $('pins').append(b)
