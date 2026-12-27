@@ -11,7 +11,7 @@ return (async()=>{
 const input=(name,body=fs.readFileSync(path.join(process.argv[2],name)))=>new File([body],name);
 const progress=()=>[...done].sort((a,b)=>a-b);
 assert.equal(game.id,'ac2');assert.equal(points.length,561);assert.equal(new Set(points.map(p=>p.file)).size,561);assert.equal(points.filter(p=>p.g===7).length,20);
-for(let i=0;i<6;i++){select(i);assert.equal($('pins').children.length,here().length);for(let p of here()){if([0,7].includes(p.g))assert.equal(read('../'+asset(p.file)).readUInt16BE(),65535-39);assert.ok(p.x>0&&p.x<1024&&p.y>0&&p.y<1024);show(p);assert.ok(card.open);card.close();toggle(p)}}
+assert.equal(new Set(types.map((_,g)=>categoryIcon(g))).size,8);for(let i=0;i<6;i++){select(i);assert.ok($('pins').children.every(b=>b.innerHTML===categoryIcon(b.point.g)));assert.equal($('pins').children.length,here().length);for(let p of here()){if([0,7].includes(p.g))assert.equal(read('../'+asset(p.file)).readUInt16BE(),65535-39);assert.ok(p.x>0&&p.x<1024&&p.y>0&&p.y<1024);show(p);assert.ok(card.open);card.close();toggle(p)}}
 assert.equal(done.size,561);$('reset').onclick();toggle(points[0]);toggle(points[28]);const original=progress();
 if(process.argv[2]){
  await loadFile(input('2.save'));assert.ok(staged,$('status').textContent);
