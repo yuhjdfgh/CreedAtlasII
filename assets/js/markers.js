@@ -14,6 +14,12 @@ function show(p){
  $('photo').hidden=!photo;$('myfields').hidden=!note;$('next').hidden=note;$('prev').hidden=note&&!notes.includes(p);
  $('prev').textContent=note?'Удалить':'←';$('mark').textContent=note?'Сохранить':done.has(p.id)?'Вернуть в список':'Отметить';
  if(note){$('note').value=p.text;$('desc').value=p.desc||'';$('icon').value=p.icon||'◆';$('tone').value=p.tone||'#76ecc7'}else if(photo)$('photo').src=asset(p.file);
+ $('solve').hidden=p.g!==7;
+ if(p.g===7){
+  $('solve').textContent=solved.has(p.id)?'★ Решено · отменить решение':'Отметить загадку решённой';
+  $('info').textContent=(solved.has(p.id)?'Загадка решена':done.has(p.id)?'Найден · загадка не решена':'Глиф не найден')+' — '+p.desc;
+  $('mark').textContent=done.has(p.id)?'Снять отметку':'Отметить найденным'
+ }
  if(!card.open)card.showModal()
 }
 function step(n){let a=here().filter(p=>p.g===current.g);show(a[(a.indexOf(current)+n+a.length)%a.length])}
@@ -21,7 +27,7 @@ $('next').onclick=()=>step(1);$('prev').onclick=()=>{if(current.g!==8)return ste
 $('mark').onclick=()=>{if(current.g===8){current.desc=$('desc').value;current.tone=$('tone').value;current.icon=$('icon').value;$('mine').checked=true;current.text=$('note').value.trim()||'Метка';if(!notes.includes(current))notes.push(current);save()}else toggle(current);card.close()};
 $('close').onclick=()=>card.close();card.onclick=e=>{if(e.target===card)card.close()};
 $('add').onclick=()=>{mode(!adding);menu(false)};
-$('reset').onclick=()=>{if(confirm('Сбросить прогресс во всех локациях? Свои метки останутся.')){done.clear();backup=null;$('status').textContent='';save()}};
+$('reset').onclick=()=>{if(confirm('Сбросить прогресс во всех локациях? Свои метки останутся.')){done.clear();solved.clear();backup=null;$('status').textContent='';save()}};
 for(let id of [...options,'markerSize'])$(id).onchange=()=>{persist();pins()};
 $('fit').onclick=fit;$('plus').onclick=()=>zoom(1.4);$('minus').onclick=()=>zoom(1/1.4);
 view.onwheel=e=>{e.preventDefault();let r=view.getBoundingClientRect();zoom(Math.exp(-Math.sign(e.deltaY)*.22),e.clientX-r.left,e.clientY-r.top)};
@@ -31,3 +37,10 @@ view.onpointercancel=()=>{if(drag?.moving){drag.moving.x=drag.ox;drag.moving.y=d
 view.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;if(drag.moving&&blocked)persist();drag=null;if(adding&&!blocked){let r=view.getBoundingClientRect(),x=(e.clientX-r.left-X)/base/z,y=(e.clientY-r.top-Y)/base/z;if(x>=0&&y>=0&&x<=sizes[m][0]&&y<=sizes[m][1]){blocked=true;mode(false);show({m,g:8,x,y,text:''})}}};
 window.onkeydown=e=>{if(e.key==='Escape'){mode(false);$('context').hidden=true};if(card.open&&current.g!==8){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}};
 window.onresize=fit;
+
+$('solve').onclick=()=>{
+ if(current.g!==7)return;
+ done.add(current.id);
+ if(solved.has(current.id))solved.delete(current.id);else solved.add(current.id);
+ save();show(current)
+};

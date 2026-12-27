@@ -16,9 +16,11 @@ assert.equal(done.size,561);$('reset').onclick();toggle(points[0]);toggle(points
 if(process.argv[2]){
  await loadFile(input('2.save'));assert.ok(staged,$('status').textContent);
  console.log('PC',types.map((name,g)=>[name,points.filter(p=>p.g===g&&staged.has(p.id)).length]));
- const expected=new Set([...done,...staged]);$('applyGame').onclick();assert.deepEqual(done,expected);
+ const expected=new Set([...done,...staged]),answers=new Set(stagedSolved);
+ $('merge').checked=false;changes();assert.deepEqual(planned().ids,staged);$('merge').checked=true;$('applyGame').onclick();assert.deepEqual(done,expected);assert.deepEqual(solved,answers);assert.deepEqual(transfer.decode(snapshot()).solved,answers);
  $('undo').onclick();assert.deepEqual(progress(),original);
 }
+const sample=points.find(p=>p.g===7);select(sample.m);show(sample);$('solve').onclick();assert.ok(done.has(sample.id)&&solved.has(sample.id));assert.ok(transfer.decode(snapshot()).solved.has(sample.id));toggle(sample);assert.ok(!solved.has(sample.id));card.close();
 assert.equal(new Set(points.filter(p=>p.token).map(p=>p.token)).size,478);
 await loadFile(input('bad.save','incorrect'));assert.equal(staged,null);assert.deepEqual(progress(),original);
 select(1);show({m:1,x:250,y:200,g:8,text:''});$('note').value='Пример';$('desc').value='Описание';$('tone').value='#b9acff';$('icon').value='★';$('mark').onclick();

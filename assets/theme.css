@@ -37,3 +37,13 @@ body{--gold:#ffda8b;--green:#73deeb}nav button{font-size:12px;padding:8px 0}#cit
 #detailMap:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:3px solid var(--tone);width:15px;height:15px;box-shadow:0 0 0 2px #111,inset 0 0 0 2px #111}
 #side ul{font-size:13px;padding-left:17px}#totalsList{font-size:13px}#side>details{margin:8px 0}
 [hidden]{display:none!important}
+
+#glyphProgress{background:#20272f;border-radius:6px;padding:9px 12px;margin:9px 0}
+#glyphProgress strong,#solve{color:#74dfed}
+#glyphProgress button{display:block;width:100%;margin-top:5px;text-align:left;color:#ffda8b;font-size:12px}
+#pins .pin.pending{background:#ffda8b;border-color:#281b0a;color:#181b20}
+#solve{width:100%;margin:5px 0 10px}
+#byCity{font-size:12px;color:#c3cfd9;margin:10px 0}
+#byCity div{padding:3px 0}
+#preview{max-height:90dvh;overflow:auto}
+#preview .actions{position:sticky;bottom:0;background:#181b20;padding:8px 0}

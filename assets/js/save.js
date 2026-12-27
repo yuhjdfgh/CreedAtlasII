@@ -32,5 +32,6 @@ function readAC2(buffer, catalog) {
  const ids=new Set();
  for(const p of catalog)if(p.token && (p.g===7?found:items).has(p.token))ids.add(p.id);
  const unknown=[...found].filter(id=>!catalog.some(p=>p.g===7&&p.token===id)).length;
- return {ids,solved:solved.size,unknown};
+ const solvedIds=new Set(catalog.filter(p=>p.g===7&&solved.has(p.token)).map(p=>p.id));
+ return {ids,solvedIds,unknown};
 }

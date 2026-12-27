@@ -39,11 +39,12 @@
 </span>
 </div>
 </div>
-<details><summary>Все категории</summary><div id="totalsList"></div></details><div id="summaryLinks">
-<button id="quickSave">↑ Сейв / JSON</button>
+<details><summary>Все категории</summary><div id="totalsList"></div></details><div id="glyphProgress"></div>
+<div id="summaryLinks">
+<button id="quickSave">↑ Импорт сейва</button>
 <button id="quickData">↓ Экспорт JSON</button>
 </div>
-<small>Выбери 2.save из папки Ubisoft Game Launcher → savegames → профиль → 4. Файл читается на устройстве.</small>
+<small>Выбери игровой слот .save (обычно 2.save) или JSON. Ищи сейв в Ubisoft Game Launcher → savegames → профиль → 4. Файл читается на устройстве.</small>
 <details><summary>Что нужно для 100%?</summary>
 <small>Процент сверху показывает отметки на карте. Сундуки с деньгами необязательны. На карте 16 свободных страниц Кодекса и 4 по заданию Марио. Остальные 10 выдаёт сюжет.</small>
 <ul><li>Отнеси 100 перьев Марии, расставь 8 статуэток и реши 20 загадок.</li><li>Собери 6 печатей и открой доспехи Альтаира. Расшифруй все 30 страниц.</li><li>Синхронизируй точки обзора. Пройди сюжет, контракты, гонки, поручения и доступные тайники.</li><li>Улучши виллу, купи картины, оружие, доспехи и подсумки.</li></ul></details><hr>
@@ -66,7 +67,7 @@
 <h3>На карте</h3>
 <div class="tools">
 <label>
-<input id="hide" type="checkbox">Скрыть собранное</label>
+<input id="hide" type="checkbox">Скрыть собранное, кроме нерешённых глифов</label>
 <label>
 <input id="showF" type="checkbox" checked>Перья</label>
 
@@ -152,6 +153,7 @@
 <small id="info">
 </small>
 <div hidden id="detailMap"></div>
+<button hidden id="solve"></button>
 <img id="photo" alt="Расположение в игре">
 <div id="myfields" hidden>
 <label>Название<input type="text" id="note">
@@ -199,10 +201,11 @@
 <tbody id="counts">
 </tbody>
 </table>
+<div id="byCity"></div>
 <p id="diff">
 </p>
 <label>
-<input type="checkbox" id="merge">Сохранить и мои текущие отметки</label>
+<input type="checkbox" id="merge">Объединить с моими отметками</label>
 <small id="explain"></small>
 <div class="row actions">
 <button id="cancelGame">Отмена</button>
