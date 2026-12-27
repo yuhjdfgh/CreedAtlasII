@@ -1,0 +1,34 @@
+#terrain{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#terrain canvas{position:absolute;top:0;left:0}
+#engine{position:absolute;bottom:4px;right:9px;font-size:10px;color:#aab5ba;pointer-events:none}
+body{--gold:#ffcb71;--line:#34393e;--muted:#a9b0ba;--green:#73e4bd;background:#0b0d10;color:#f1f3f5;font:14px/1.45 "Segoe UI",sans-serif}
+#side,header,dialog{background:#181b20}
+#side{padding:0 16px 24px;border-right:1px solid #44494d}
+header{margin:0 -16px 14px;padding:20px 16px 14px;background:linear-gradient(120deg,#292e34,#1c1e22);border-bottom:1px solid var(--line)}
+.brand{font-size:11px;letter-spacing:.21em}
+h1,h2{font-family:"Segoe UI",sans-serif;font-weight:700;letter-spacing:-.03em}
+h1{font-size:28px}h2{font-size:21px}
+#view{background:#090c0f}
+button,select,input[type=search],input[type=text],textarea,.totals,#drawer,#label,.hint{background:#272c32;border-color:#40464c;border-radius:5px}
+button:hover,button:focus-visible,summary:hover{background:#393f45;border-color:#777}
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+nav button{grid-column:span 2;color:#d3d9df;padding:7px 2px}
+nav button:nth-child(n+4){grid-column:span 3}
+nav button.active,.primary,#quickSave{background:var(--gold);color:#171717;font-weight:650}
+#summaryLinks button{padding:9px 2px;font-size:13px}
+#percent{color:var(--green)}progress{height:5px;background:#41474c}
+progress::-webkit-progress-bar{background:#41474c}
+#groups summary{padding:3px 0}#groups summary i{font-style:normal}
+#groups details{padding:6px 0}
+#groups summary b,#score,#total{font-variant-numeric:tabular-nums}
+#groups .checked{background:#174534}
+#panel{margin-top:12px}
+#drawer,#label,.zoom button,.hint{background:#181b20ed;box-shadow:0 2px 6px #0006}
+#pins .pin{background:var(--tone);border-radius:50%;border:1.5px solid #111;box-shadow:0 0 0 1px #fffa,0 2px 5px #000b}
+#pins .enemy{border-radius:4px}
+#pins .done{background:#16322b;color:#9ffbde;border-color:#72d7bc}
+#pins .pin:hover{color:black;background:white}
+#hideSide{position:relative;z-index:1}
+@media(max-width:740px){#engine{bottom:0;font-size:9px}#side{z-index:10}.hint{bottom:16px}}
+
+body{--gold:#ffda8b;--green:#73deeb}nav button{font-size:12px;padding:8px 0}#cities{grid-template-columns:1fr 1.45fr 1fr 1fr 1fr 1fr}#cities button:nth-child(2){grid-column:span 2}#cities button:nth-child(2){font-size:11.5px}#groups summary i{font-size:16px}#info{font-size:15px}#photo{border-radius:5px;background:#0b0e11}#side{scrollbar-color:#485059 #171a1f}#quickSave:hover,.primary:hover{color:black;background:#ffe5b8}#label{max-width:55%}#card{width:min(690px,96vw)}#pins .pin.enemy{border-radius:5px}#remaining:empty{display:none}#cities{display:flex;flex-wrap:wrap}#cities button{flex:1 0 28%}#cities button:nth-child(2){flex-basis:37%}#cities button:nth-child(n+4){flex-basis:45%}
