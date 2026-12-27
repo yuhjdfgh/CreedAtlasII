@@ -47,3 +47,19 @@ body{--gold:#ffda8b;--green:#73deeb}nav button{font-size:12px;padding:8px 0}#cit
 #byCity div{padding:3px 0}
 #preview{max-height:90dvh;overflow:auto}
 #preview .actions{position:sticky;bottom:0;background:#181b20;padding:8px 0}
+
+/* Consistent pictograms in map pins and category lists. */
+.collectible-icon{display:inline-block;width:19px;height:19px;vertical-align:middle;flex-shrink:0;pointer-events:none}
+#pins .pin.collectible{display:grid;place-items:center}
+#pins .pin.collectible .collectible-icon{width:80%;height:80%}
+#pins .pin.collectible.done{opacity:.82;background:#213a34;color:var(--tone);border-color:#75e0bd}
+#pins .pin.collectible.pending{opacity:1;background:#ffda8b;color:#181b20;border-color:#281b0a}
+#pins .pin.collectible.done:after{content:'✓';position:absolute;right:-4px;bottom:-3px;border-radius:50%;width:11px;height:11px;display:grid;place-items:center;font:bold 9px Arial;background:#6cdbc1;color:#10271f;border:1px solid #14261e;pointer-events:none}
+#pins .pin.collectible.pending:after{content:'?';background:#ffda8b;color:#281b0a;border-color:#281b0a}
+#pins .pin.collectible.solved:after{content:'★'}
+#pins .pin.collectible:hover,#pins .pin.collectible:focus-visible{opacity:1;background:white;color:#101820}
+#groups summary i{display:flex;align-items:center}
+#totalsList .row>span{display:inline-flex;align-items:center;gap:6px}
+.tools .collectible-icon{width:18px;height:18px}
+.pin-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:7px 0}
+.pin-legend b{color:#75e0bd}.pin-legend .waiting{color:#ffda8b}
